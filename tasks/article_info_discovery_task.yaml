@@ -1,0 +1,12 @@
+article_inf_discovery_task:
+  description: |
+    Use the search tool to call semantic scholar API and discover articles information
+  inputs:
+   List[paper_info]:
+      description: >
+        Use title and DOI to get information of each article. These are extracted from 
+        references and citations by previous agent.
+  business_rules:
+    - You must use the Search Research Tool exactly once.
+  expected_output: |
+    A list of PaperInfo objects with full information in JSON format

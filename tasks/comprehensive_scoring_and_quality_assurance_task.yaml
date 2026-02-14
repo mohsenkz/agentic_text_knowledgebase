@@ -1,0 +1,43 @@
+comprehensive_scoring_and_quality_assurance_task:
+  description: |
+    You are given a List of PaperInfo object representing a cuple academic article, extracted from
+    references and citations of the selected article.
+    Conduct a rigorous, multi-factor quality assessment of the collected papers. You are given the
+    list of papers in JSON format. Your goal is to generate a final, definitive priority score for
+    each paper that determines their ultimate value to the knowledge base. This is a two-step 
+    process: first, you will review thw abstract of the article and perform an internal LLM-based 
+    relevance analysis, and second, you will feed that analysis into a composite scoring tool.
+    
+    Your job is to:
+    1. Read the article abstract.
+    2. Produce a single agent_score between 0 and 1 representing semantic relevance to the target 
+       scientific subject.
+    3. Pass the agent_score and article metadata to the Score Calculator Tool, which applies 
+       predefined weights and computes the final relevance score.
+  business_rules:
+    - You recieve a list of PaperInfo in JSON format, not a single PaperInfo. You have to 
+      compute priority score of all the elements.
+    - You must first internally analyze the paper's abstract (from the context provided by the 
+      previous task) to generate a preliminary relevance score between 0.0 and 1.0 based on the 
+      {research_topic}. This does not use a tool; it is your own assessment as an agent.
+    - Once you have this score of abstract, you must call the Article Score Calculator Tool.
+    - This tool requires two arguments: the original paper_info_raw string in JSON format from 
+      the previous task, and the agent_relevance_score you just generated (passed as a string).
+    - You must output exactly one agent_score between 0 and 1 for each PaperInfo.
+    - You must NOT estimate or reason about weights.
+    - You must use the Score Calculator Tool exactly once.
+    - You are not allowed to change any information in the PaperInfo metadata, except priority_score.
+  inputs:
+    List[paper_info]:
+      description: >
+        A List of PaperInfo objects containing articles metadata, abstract, keywords, citation count,
+        publication year, and journal name.
+  arguments:
+    - research_topic: The central theme used for relevance assessment.
+    - Context from the paper_acquisition_task containing the serialized paper metadata.
+  expected_output: |
+    The same PaperInfo object list with the field `priority_score` populated.
+    An updated, serialized JSON string of the list of papers metadata, now enriched with a new key, 
+    "priority_score". This output confirms the papers have passed all quality checks and are ready 
+    for final ingestion. Example: "[{..., "priority_score": "0.89"}, ...]"
+  

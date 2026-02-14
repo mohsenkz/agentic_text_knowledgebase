@@ -1,0 +1,52 @@
+[project]
+name = "agentic_kb"
+data_dir = "data"
+cache_dir = "data/cache"
+
+[stop]
+target_articles = 50
+max_depth = 3
+min_new_relevant_per_iter = 2
+max_iterations = 200
+
+[discovery]
+topic = "your scientific topic here"
+seed_dois = []  # SME seeds: ["10.1038/s41586-020-2649-2", ...]
+
+[download]
+pdf_dir = "data/pdfs"
+user_dropbox_dir = "data/manual_pdfs"
+timeout_sec = 45
+retries = 3
+user_agent = "agentic-kb-bot/0.1"
+
+[parsing]
+text_dir = "data/text"
+keep_references_section = false
+
+[chunking]
+max_tokens = 600
+overlap_tokens = 80
+min_chars = 200
+
+[embedding]
+provider = "local"   # "local" | "openai" | "other"
+model = "bge-m3"     # example
+batch_size = 64
+
+[vectordb]
+provider = "faiss"   # "faiss" | "chroma" | "qdrant"
+index_dir = "data/index"
+collection = "papers"
+
+[scoring.weights]
+citation_ratio = 0.25
+recency = 0.20
+keywords = 0.15
+journal_quality = 0.15
+agent_relevance = 0.25
+
+[logging]
+level = "INFO"
+log_dir = "data/logs"
+json_logs = false

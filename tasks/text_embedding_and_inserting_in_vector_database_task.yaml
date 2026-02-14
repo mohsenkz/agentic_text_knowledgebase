@@ -1,0 +1,23 @@
+paper_acquisition_and_initial_vetting_task:
+  description: |
+    Initiate the processing pipeline for a single target article, identified by a query string (e.g., a DOI or title).
+    Your primary objective is to acquire the full, structured metadata for this article and then secure preliminary human approval to proceed with the more resource-intensive scoring and processing stages.
+  
+    Take a single input query, which can be a paper title, a DOI, or a general search string.
+    Use the provided academic search tool to find the full metadata for the single most relevant academic 
+    paper corresponding to this query.
+  business_rules: >
+    - You must start by using the Article fetcher Tool with the provided {query} to get the paper's metadata.
+    - The output of the fetcher tool is a serialized JSON string containing the paper's details. You must pass this exact string as the paper_info_raw argument to the next tool.
+    - Immediately after fetching the details, you must use The Decision To Include Tool to obtain a mandatory go/no-go decision from a human operator.
+    - If the human decision is 'exclude', you must terminate this entire task pipeline immediately and report the exclusion.
+  arguments:
+    - query: A string containing the DOI or title of the target paper to acquire.
+  expected_output: |
+    A single, structured data object (like a Python dictionary) containing the complete metadata for the found paper.
+    This object will be the context for the Prioritizer Agent.
+    Example: {'doi': '10.xxxx/...', 'title': 'Paper Title', 'abstract': '...', 'year': 2023, 'citation_count': 50}
+
+    A serialized JSON string representing the full metadata of the human-approved paper. 
+    This string will serve as the foundational data object for the subsequent scoring task. 
+    If rejected, the output will be a termination message.

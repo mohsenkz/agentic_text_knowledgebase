@@ -1,0 +1,35 @@
+paper_pdf_download_with_human_in_the_loop_task:
+  description: |
+    Take the approved, high-quality paper, process it fully, and add it to the permanent knowledge base.
+    As the final and most critical step, extract all new, unexplored leads (references) from this paper's
+    bibliography to fuel the next cycle of research.
+  business_rules:
+    - You must first use the PDF Processing Tool to download the paper's PDF, extract its text, and split
+      it into cleaned body chunks.
+    - You must then use the VectorDB Tool to create embeddings for these chunks and save them to the database.
+    - Finally, you must use the Reference Extractor Tool on the raw text to identify and extract a clean list 
+      of all reference strings from the bibliography.
+  arguments:
+    - Context from prioritization_task containing the approved paper's metadata.
+  expected_output: |
+    A Python list containing all the raw reference strings (e.g., " Author, A. et al. (2022). Title...") found
+    in the processed paper. This list is the final output for the entire crew run and will be used to find new 
+    papers to investigate.
+  agent: knowledge_manager_agent
+
+  description: |
+    Execute the final stage of the pipeline for a fully-approved, high-quality paper. Your responsibilities 
+    are to download the paper's content, handle any download failures with human assistance, process and store
+    the content in the vector database, and finally, extract all bibliographic references to generate new leads 
+    for future acquisition cycles.
+  business_rules:
+    - You must begin by using the Article PDF downloader Tool. You will need to parse the pdf_url and doi from the input metadata string to construct the pdf_url, save_path, and filename arguments for the tool.
+    - Error Handling: If the automated download fails, you must immediately invoke the The Decision To Include Article tool. This tool will ask a human to download the file manually and confirm if you should proceed.
+    - After securing the PDF, you must use the PDF Processing Tool to extract and chunk the text.
+    - Following text extraction, you must use the VectorDB Tool to embed and save the content chunks.
+    - The final, critical action is to use the Reference Extractor Tool on the processed text to generate a list of all cited works.
+  arguments:
+    - Context from the quality_assurance_and_scoring_task containing the enriched and scored paper metadata string.
+  expected_output: |
+    A serialized JSON list of all reference strings discovered in the paper's bibliography. This list is the definitive final output of the entire Crew's work on this paper and is the primary input for the overarching controller loop.
+  agent: knowledge_manager_agent
