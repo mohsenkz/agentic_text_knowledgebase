@@ -1,8 +1,8 @@
 from urllib.parse import urlparse, urlunparse, parse_qs, urlencode
-from tools.done.find_pdf_urls_tool import FindOpenAccessTool
-from tools.done.search_paper_tool import SearchPaperTool
-from tools.done.paper_class import PaperInfo
+from tools.find_pdf_urls_tool import FindPdfLinksTool
+from tools.search_paper_tool import SearchPaperTool
 from typing import List, Type, Dict, Any
+from tools.paper_class import PaperInfo
 from pydantic import BaseModel, Field
 from crewai.tools import BaseTool
 from bson import json_util

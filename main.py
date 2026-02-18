@@ -1,4 +1,4 @@
-from .tools.incomplete.score_calculator_tool import ScoreCalculatorTool
+from .tools.score_calculator_tool import ScoreCalculatorTool
 from .utils.persistent_priority_queue import PersistentPriorityQueue
 from .utils.embedding_generator_util import EmbeddingGenerator
 from .utils.vector_database_util import VectorDBClient

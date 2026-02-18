@@ -1,13 +1,13 @@
 from pydantic import BaseModel, Field
 from crewai.tools import BaseTool
 from dataclasses import dataclass
-from agentic_kb_ft.tools.done.paper_class import PaperInfo
+from tools.paper_class import PaperInfo
 from dataclasses import asdict
 from bson import json_util
 from typing import Type
 from pydantic import BaseModel, Field
 from crewai.tools import BaseTool
-from agentic_kb_ft.tools.done.paper_class import PaperInfo
+from tools.paper_class import PaperInfo
 from bson import json_util
 from typing import Type
 import os

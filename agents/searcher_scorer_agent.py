@@ -1,4 +1,4 @@
-from tools.incomplete.score_calculator_tool import ScoreCalculatorTool
+from tools.score_calculator_tool import ScoreCalculatorTool
 from tools.search_paper_tool import SearchPaperTool
 from config.paths import scimagojr_sqlitedb_path
 from config.keywords import subject_keywords

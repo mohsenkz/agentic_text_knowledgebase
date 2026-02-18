@@ -1,8 +1,8 @@
-from agentic_kb_ft.tools.done.search_paper_tool import SearchPaperTool
+from tools.search_paper_tool import SearchPaperTool
+from tools.paper_class import PaperInfo
 from pydantic import BaseModel, Field
 from typing import Type, Dict, Any
 from crewai.tools import BaseTool
-from agentic_kb_ft.tools.done.paper_class import PaperInfo
 from dataclasses import asdict
 from bson import json_util
 from pprint import pprint
@@ -129,6 +129,7 @@ class NormalizeMetadataTool(BaseTool):
                 "message": str(e),
             }
             return json_util.dumps(error_payload, indent=4, ensure_ascii=False)
+
 
 # %% Test
 if __name__ == "__main__":

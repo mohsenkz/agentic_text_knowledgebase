@@ -16,7 +16,7 @@ import re
 class ScoreCalculatorInput(BaseModel):
     paper_info_raw: str = Field(..., description="Normalized PaperInfo JSON string.")
     agent_relevance_score: str = Field(
-        ..., description="Agent-calculated relevance score (0.0–1.0)."
+        ..., description="Agent-calculated relevance score (0.0-1.0)."
     )
 
 
